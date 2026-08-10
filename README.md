@@ -70,10 +70,19 @@ envelope rather than merely in the arrangement.
 | `lrc.py` | Exhaustive verification of the conjecture over every set with `v₁ = 1`, `vₙ ≤ 2n`. |
 | `LRCtable.py` | Tests hypothesis **H1**: does some valid lonely intersection always involve the speed-1 runner? |
 | `LRCtable2.py` | Tests hypothesis **H2**: with `1, 2 ∈ V` and `vₙ ≤ 2n−3`, does some valid lonely intersection always involve the speed-1 or speed-2 runner? |
+| `patterns.py` | Computes the envelope maximiser for every admissible speed set and tests seven candidate restrictions on the pair of speeds realising it. All seven fail. |
 | `timings.py` | Headless version of `lrc.py` that prints the verification table with wall-clock timings. |
 
-All four GUI programs use `tkinter`; `LRCgraph.py` additionally uses
-`matplotlib`. `timings.py` uses only the standard library.
+The four GUI programs use `tkinter`, and `LRCgraph.py` additionally uses
+`matplotlib`. `patterns.py` and `timings.py` run in the terminal and use only
+the standard library.
+
+`patterns.py` differs from the other search tools in one respect worth
+knowing. `LRCtable.py` and `LRCtable2.py` ask whether *some* valid lonely
+intersection has a given property, so they accept every crossing lying on the
+lower envelope. `patterns.py` asks about the *highest* intersection, the one
+realising `κ(V)`, and so considers only rising/falling crossings and peaks,
+since no other breakpoint can be a maximum.
 
 ## Exact arithmetic
 
@@ -95,6 +104,7 @@ python LRCgraph.py          # visualiser
 python lrc.py               # verification (GUI)
 python LRCtable.py          # hypothesis H1 (GUI)
 python LRCtable2.py         # hypothesis H2 (GUI)
+python patterns.py          # maximiser pair restrictions (terminal)
 python timings.py           # verification with timings (terminal)
 ```
 
@@ -123,10 +133,24 @@ lonely time; what fails is the stronger geometric property that the lonely time
 is witnessed by an intersection involving a particular slow runner. The failure
 rate is stable at roughly 8–12% and does not diminish as `n` grows.
 
-Four natural descriptions of the pair `(vᵢ, vⱼ)` realising `κ(V)` were also
-tested exhaustively and all fail: that it contains a speed greater than `n`,
-that it contains `vₙ`, that it contains `v₁` or `vₙ`, and that
-`max(vᵢ, vⱼ) > n/2`.
+Seven natural descriptions of the pair `(vᵢ, vⱼ)` realising `κ(V)` were also
+tested exhaustively, and **all seven fail**. Each is listed with the smallest
+speed set on which it breaks:
+
+| Restriction on the maximising pair | Smallest failure | pair | `κ(V)` |
+|---|---|---|---|
+| contains a speed `> n` | `{1, 2, 3}` | (1, 3) | 1/4 |
+| contains `vₙ` | `{1, 2, 4}` | (1, 2) | 1/3 |
+| contains `v₁` or `vₙ` | `{1, 3, 4, 6}` | (3, 4) | 2/7 |
+| `max(vᵢ, vⱼ) > n/2` | `{1, 2, 4, 5}` | (1, 2) | 1/3 |
+| `gcd(vᵢ, vⱼ) = 1` | `{1, 3, 6}` | (3, 6) | 1/3 |
+| `vᵢ + vⱼ > n` | `{1, 2, 4}` | (1, 2) | 1/3 |
+| adjacent in `V` | `{1, 2, 3}` | (1, 3) | 1/4 |
+
+The coprimality row is the most consequential. On `{1, 3, 6}` the maximum is
+realised by the pair `(3, 6)`, whose gcd is 3, so the pairings produced by the
+coprime-matching argument of Bohman and Peng are not in general the pairs that
+realise `κ(V)`.
 
 ## Reproducing the paper's tables
 
@@ -136,6 +160,7 @@ that it contains `vₙ`, that it contains `v₁` or `vₙ`, and that
 | H1 failure counts | `LRCtable.py` |
 | H2 failure counts | `LRCtable2.py` |
 | Counterexample summary | `LRCgraph.py`, per speed set |
+| Maximiser pair restrictions | `patterns.py` |
 
 ## References
 
