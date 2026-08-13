@@ -1,10 +1,10 @@
 """
 patterns.py -- reproduces Table 5 of the report.
 
-For every speed set with v_1 = 1 and v_n <= 2n, this program computes the
-maximiser of the lower envelope (that is, the time realising kappa(V)) and the
-pair of speeds that realises it. It then counts how often that pair satisfies
-each of four candidate restrictions:
+For every speed set with v_1 = 1 and v_n <= 2n, this program finds every pair
+of speeds that realises kappa(V), the maximum of the lower envelope. It then
+counts how often at least one of those pairs satisfies each of seven candidate
+restrictions:
 
     1. the pair contains a speed greater than n
     2. the pair contains v_n
@@ -14,21 +14,48 @@ each of four candidate restrictions:
     6. m = v_i + v_j > n
     7. the pair is adjacent in the sorted speed set
 
-Six of the seven fail. The seventh, max(v_i, v_j) > n/2, holds for every
-set with n <= 7 and first fails at n = 8. This program produces the counts reported in Table 5 and prints the
-smallest counterexample to each restriction.
+Six of the seven fail. The seventh, max(v_i, v_j) > n/2, holds for every speed
+set with n <= 7 and first fails at n = 8, on V = {1,2,3,4,7,8,12,13}, where
+the only realising pair is (1,4) and max = 4 = n/2 exactly.
 
-By Corollary 5.3 of the report, kappa(V) is attained either at a peak of a
-single runner or at a crossing where one edge rises and the other falls.
-Same-direction crossings cannot be maxima, so they are skipped here -- this is
-the difference between this program and valid_intersections() in the other
-scripts, which accepts every crossing on the lower envelope.
+WHY "EVERY PAIR" AND NOT "THE PAIR"
+-----------------------------------
+The realising pair is not unique, for two separate reasons.
+
+    * The maximum may be attained at several distinct times. In
+      V = {1,4,5,6,7}, kappa = 2/11 occurs both at t = 4/11, realised by the
+      pair (5,6), and at t = 5/11, realised by (4,7).
+
+    * At any one such time, three or more runners may be active. In
+      V = {1,2,4,5}, kappa = 1/3 occurs at t = 1/3 with all four runners
+      active, and the pairs (1,2), (1,5), (2,4) and (4,5) all realise it.
+
+Reporting only the first pair encountered would make the counts depend on
+iteration order, so every restriction is tested against the whole set of
+realising pairs and counts as satisfied if any one of them meets it. This is
+the reading that matters for restricting the Haralambis moduli.
+
+RELATION TO THE OTHER SCRIPTS
+-----------------------------
+By Corollary 5.3 of the report, kappa(V) is attained either at a peak or at a
+crossing where one edge rises and the other falls, so only those breakpoints
+are examined here. Note that a same-direction crossing may still occur AT the
+maximum without representing it: in V = {1,2,4} the runners 1 and 4 are both
+rising at t = 1/3 where kappa = 1/3 is attained, the maximum being realised
+there by the rising/falling pair (1,2). What the corollary rules out is a
+same-direction pair realising the maximum, not a same-direction crossing
+sitting at one.
+
+This is the difference between this program and valid_intersections() in the
+other scripts, which accepts every crossing lying on the lower envelope
+because those scripts ask whether SOME valid lonely intersection has a given
+property, not which intersection is highest.
 
 HOW TO RUN
 ----------
     python patterns.py
 
-Takes about a minute to reach n = 7.
+Takes roughly ten seconds to reach n = 7.
 """
 
 import itertools
