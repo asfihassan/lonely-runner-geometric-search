@@ -70,7 +70,7 @@ envelope rather than merely in the arrangement.
 | `lrc.py` | Exhaustive verification of the conjecture over every set with `v₁ = 1`, `vₙ ≤ 2n`. |
 | `LRCtable.py` | Tests hypothesis **H1**: does some valid lonely intersection always involve the speed-1 runner? |
 | `LRCtable2.py` | Tests hypothesis **H2**: with `1, 2 ∈ V` and `vₙ ≤ 2n−3`, does some valid lonely intersection always involve the speed-1 or speed-2 runner? |
-| `patterns.py` | Computes the envelope maximiser for every admissible speed set and tests seven candidate restrictions on the pair of speeds realising it. All seven fail. |
+| `patterns.py` | Computes every pair realising `κ(V)` for each admissible speed set and tests seven candidate restrictions on them. Six of the seven fail. |
 | `timings.py` | Headless version of `lrc.py` that prints the verification table with wall-clock timings. |
 
 The four GUI programs use `tkinter`, and `LRCgraph.py` additionally uses
@@ -134,23 +134,30 @@ is witnessed by an intersection involving a particular slow runner. The failure
 rate is stable at roughly 8–12% and does not diminish as `n` grows.
 
 Seven natural descriptions of the pair `(vᵢ, vⱼ)` realising `κ(V)` were also
-tested exhaustively, and **all seven fail**. Each is listed with the smallest
-speed set on which it breaks:
+tested exhaustively. The realising pair is **not unique** — the maximum may be
+attained at several times, and at any one time three or more runners may be
+active — so a restriction counts as satisfied when *some* realising pair meets
+it. **Six of the seven fail:**
 
-| Restriction on the maximising pair | Smallest failure | pair | `κ(V)` |
+| Restriction on the realising pair | Smallest failure | pairs there | `κ(V)` |
 |---|---|---|---|
 | contains a speed `> n` | `{1, 2, 3}` | (1, 3) | 1/4 |
-| contains `vₙ` | `{1, 2, 4}` | (1, 2) | 1/3 |
+| contains `vₙ` | `{1, 2, 3, 6}` | (1, 3) | 1/4 |
 | contains `v₁` or `vₙ` | `{1, 3, 4, 6}` | (3, 4) | 2/7 |
-| `max(vᵢ, vⱼ) > n/2` | `{1, 2, 4, 5}` | (1, 2) | 1/3 |
 | `gcd(vᵢ, vⱼ) = 1` | `{1, 3, 6}` | (3, 6) | 1/3 |
-| `vᵢ + vⱼ > n` | `{1, 2, 4}` | (1, 2) | 1/3 |
+| `vᵢ + vⱼ > n` | `{1, 2, 3, 6}` | (1, 3) | 1/4 |
 | adjacent in `V` | `{1, 2, 3}` | (1, 3) | 1/4 |
+| `max(vᵢ, vⱼ) > n/2` | **none for `n ≤ 7`** | — | — |
 
-The coprimality row is the most consequential. On `{1, 3, 6}` the maximum is
-realised by the pair `(3, 6)`, whose gcd is 3, so the pairings produced by the
-coprime-matching argument of Bohman and Peng are not in general the pairs that
-realise `κ(V)`.
+Two of these matter. The coprimality failure means the pairings produced by
+the coprime-matching argument of Bohman and Peng are not in general the pairs
+that realise `κ(V)`.
+
+And the size condition `max(vᵢ, vⱼ) > n/2` holds for **every** speed set with
+`n ≤ 7`, all 2349 of them. It first fails at `n = 8`, on
+`V = {1, 2, 3, 4, 7, 8, 12, 13}` where `κ = 1/5` at `t = 1/5` is realised only
+by `(1, 4)` and `max = 4 = n/2` exactly. So it fails by an equality alone,
+and whether the weakened `max(vᵢ, vⱼ) ≥ n/2` survives is open.
 
 ## Reproducing the paper's tables
 
@@ -160,7 +167,7 @@ realise `κ(V)`.
 | H1 failure counts | `LRCtable.py` |
 | H2 failure counts | `LRCtable2.py` |
 | Counterexample summary | `LRCgraph.py`, per speed set |
-| Maximiser pair restrictions | `patterns.py` |
+| Realising-pair restrictions | `patterns.py` |
 
 ## References
 
